@@ -1,0 +1,40 @@
+{
+    "app": {
+        "name": "Google Family Manager",
+        "version": "1.0.0",
+        "mode": "standard",
+        "language": "zh-CN"
+    },
+    "spoofers": {
+        "enabled": false
+    },
+    "browser": {
+        "use_system_edge": false,
+        "headless": false,
+        "timeout": 30000,
+        "slow_mo": 100
+    },
+    "operation": {
+        "min_delay": 2,
+        "max_delay": 5,
+        "max_retries": 3,
+        "retry_delay": 5
+    },
+    "session": {
+        "storage_dir": "data/sessions",
+        "auto_refresh": true,
+        "max_age_hours": 24
+    },
+    "logging": {
+        "level": "INFO",
+        "file": "logs/app.log",
+        "rotation": "10 MB",
+        "retention": "7 days"
+    },
+    "ui": {
+        "theme": "dark",
+        "scaling": 1.0,
+        "window_width": 800,
+        "window_height": 700
+    }
+}

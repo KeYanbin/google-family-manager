@@ -1,0 +1,81 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "google-family-manager"
+version = "1.0.0"
+description = "Google Family Group Management Automation Tool"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Google Family Manager Team"}
+]
+keywords = ["google", "family", "automation", "playwright", "gui"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Win32 (MS Windows)",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Internet :: WWW/HTTP :: Browsers",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "customtkinter>=5.2.0",
+    "playwright>=1.40.0",
+    "pyotp>=2.9.0",
+    "python-dotenv>=1.0.0",
+    "loguru>=0.7.0",
+    "keyring>=24.0.0",
+    "pydantic>=2.5.0",
+    "pywin32>=306",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.scripts]
+google-family-manager = "src.main:main"
+
+[project.gui-scripts]
+google-family-manager-gui = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/google-family-manager"
+Documentation = "https://github.com/google-family-manager/docs"
+Repository = "https://github.com/google-family-manager"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+
+[tool.pyinstaller]
+# PyInstaller configuration for building standalone executable
+name = "GoogleFamilyManager"
+onefile = true
+windowed = true
+icon = "resources/icons/app.ico"
+add-data = [
+    "resources;resources",
+    "config;config",
+]
+hidden-imports = [
+    "customtkinter",
+    "playwright.sync_api",
+]

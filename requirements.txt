@@ -1,0 +1,30 @@
+# Google Family Manager - Dependencies
+# Python 3.10+
+
+# GUI Framework
+customtkinter>=5.2.0
+
+# Browser Automation (DrissionPage - 反检测浏览器自动化)
+DrissionPage>=4.1.0
+
+# 2FA Support (Advanced Mode)
+pyotp>=2.9.0
+
+# Environment Configuration
+python-dotenv>=1.0.0
+
+# Logging
+loguru>=0.7.0
+
+# Credentials Management (Advanced Mode)
+keyring>=24.0.0
+
+# Data Validation
+pydantic>=2.5.0
+
+# Windows DPAPI Encryption
+pywin32>=306
+
+# Development Dependencies
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
